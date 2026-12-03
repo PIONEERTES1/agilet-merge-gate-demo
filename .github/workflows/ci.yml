@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gate probe
+        run: |
+          if [ -f gate-probe/fail ]; then
+            echo "intentional probe failure: gate-probe/fail exists"
+            exit 1
+          fi
+          echo "lint ok"
+  build-windows:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "build-windows ok"
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "build-linux ok"
+  sanitize-asan:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "sanitize-asan ok"
+  sanitize-tsan:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "sanitize-tsan ok"
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "integration ok"
+  perf:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "perf ok"
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "package ok"
